@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test your eco knowledge with 4 progressive quiz levels. Pass each level to advance!">
+  <title>EcoAware - Quiz Levels</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container {
+      padding: 0 1rem !important;
+    }
+    .level-selector {
+      display: flex !important;
+      flex-direction: row !important;
+      gap: 1.5rem !important;
+      margin: 2rem auto !important;
+      width: 100% !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+    .carousel-container {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 2rem !important;
+      width: 100% !important;
+    }
+    .carousel-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .carousel-btn:hover {
+      background: #059669;
+    }
+    .carousel-btn:disabled {
+      background: #d1d5db;
+      cursor: not-allowed;
+    }
+    .level-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 3px solid #e5e7eb;
+      width: 300px !important;
+      min-height: auto;
+    }
+    .level-card:hover:not(.locked) {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+      border-color: #10b981;
+    }
+    .level-card.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .level-badge {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .level-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0.5rem 0;
+    }
+    .level-desc {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin: 0.5rem 0;
+    }
+    .level-status {
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      padding: 0.5rem;
+      border-radius: 6px;
+    }
+    .level-status.unlocked {
+      background: #d1fae5;
+      color: #047857;
+      font-weight: 600;
+    }
+    .level-status.locked {
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 600;
+    }
+    .level-status.completed {
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: 600;
+    }
+    
+    #quiz-container {
+      display: none;
+    }
+    
+    .progress-bar {
+      background: #e5e7eb;
+      height: 8px;
+      border-radius: 4px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+    
+    .back-btn {
+      background: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .back-btn:hover {
+      background: #e5e7eb;
+    }
+    
+    .result-message {
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-weight: 600;
+    }
+    .result-pass {
+      background: #d1fae5;
+      border: 2px solid #10b981;
+      color: #047857;
+    }
+    .result-fail {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">EcoAware</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topics.html">Topics</a></li>
+        <li><a href="actions.html">Actions</a></li>
+        <li><a href="quiz.html" class="active">Quiz</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="section quiz-section">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h1>🎯 Eco Knowledge Quiz</h1>
+        <p style="font-size: 1.1rem; color: #059669;">Master 4 levels of environmental knowledge. Pass each level to unlock the next!</p>
+      </div>
+
+      <!-- LEVEL SELECTOR CAROUSEL -->
+      <div id="level-selector">
+        <div class="carousel-container">
+          <button class="carousel-btn" id="prev-btn" onclick="carouselPrev()">← Prev</button>
+          
+          <div id="carousel-card" class="level-card" onclick="startLevelFromCarousel()">
+            <div class="level-badge" id="carousel-badge">🌱</div>
+            <div class="level-title" id="carousel-title">Quiz 1: Beginner</div>
+            <div class="level-desc" id="carousel-desc">Basics of eco-awareness</div>
+            <div class="level-status" id="carousel-status">Ready to start</div>
+          </div>
+          
+          <button class="carousel-btn" id="next-btn" onclick="carouselNext()">Next →</button>
+        </div>
+      </div>
+
+      <!-- QUIZ CONTAINER -->
+      <div id="quiz-container">
+        <button class="back-btn" onclick="backToLevels()">← Back to Levels</button>
+        
+        <div style="text-align: center; margin-bottom: 1rem;">
+          <h2 id="current-level-title">Level 1: Beginner</h2>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="question-counter">Question 1 of 7</p>
+        </div>
+
+        <form id="eco-quiz">
+          <!-- Questions will be inserted here -->
+        </form>
+
+        <p id="quiz-result" style="display: none;"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 EcoAware. Every small step matters.</p>
+  </footer>
+
+  <script>
+    // Quiz Questions by Level
+    const quizLevels = {
+      1: [
+        { q: "What is the main cause of global warming?", correct: "Greenhouse gas emissions", options: ["Natural cycles", "Greenhouse gas emissions", "Ocean currents", "Volcanic eruptions"] },
+        { q: "Which gas is most responsible for climate change?", correct: "Carbon dioxide", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"] },
+        { q: "What does the 3R principle stand for?", correct: "Reduce, Reuse, Recycle", options: ["Reduce, Reuse, Recycle", "Read, Write, Repeat", "Run, Rest, Recover", "Remove, Replace, Repair"] },
+        { q: "Which is the most eco-friendly habit?", correct: "Using reusable bags", options: ["Using plastic bags", "Using reusable bags", "Throwing waste anywhere", "Burning trash"] },
+        { q: "How can you save electricity at home?", correct: "Use energy-efficient appliances", options: ["Keep lights on", "Use energy-efficient appliances", "Use more AC", "Leave devices plugged in"] },
+        { q: "What should you do with kitchen waste?", correct: "Compost it", options: ["Burn it", "Throw it in plastic", "Compost it", "Ignore it"] },
+        { q: "Why is biodiversity important?", correct: "It supports ecosystems and life", options: ["It looks nice", "It supports ecosystems and life", "It increases pollution", "It reduces rainfall"] }
+      ],
+      2: [
+        { q: "What is an endangered species?", correct: "Species at risk of extinction", options: ["Very common species", "Species at risk of extinction", "Newly discovered species", "Domestic animals"] },
+        { q: "Which ecosystem has the highest biodiversity?", correct: "Tropical rainforest", options: ["Desert", "Ocean", "Tropical rainforest", "Arctic"] },
+        { q: "Which product is more sustainable?", correct: "Steel water bottle", options: ["Plastic bottle", "Steel water bottle", "Disposable cup", "Plastic straw"] },
+        { q: "What is the best way to reduce plastic waste?", correct: "Avoid single-use plastics", options: ["Use more plastic", "Avoid single-use plastics", "Burn plastic", "Throw in rivers"] },
+        { q: "Which transport option is eco-friendly?", correct: "Bike or Public transport", options: ["Private car", "Bike or Public transport", "Airplane", "Diesel generator"] },
+        { q: "What is a carbon footprint?", correct: "Amount of carbon emissions by a person or activity", options: ["Foot size", "Amount of carbon emissions by a person or activity", "Soil type", "Energy type"] },
+        { q: "How long does plastic take to decompose?", correct: "100-500 years", options: ["1 year", "10 years", "100-500 years", "1 week"] }
+      ],
+      3: [
+        { q: "Which energy source is renewable?", correct: "Solar energy", options: ["Coal", "Petrol", "Solar energy", "Diesel"] },
+        { q: "What happens if forests are destroyed?", correct: "Loss of biodiversity and climate imbalance", options: ["More oxygen", "Loss of biodiversity and climate imbalance", "Cleaner air", "More rainfall"] },
+        { q: "Which item should go in a recycling bin?", correct: "Plastic bottle", options: ["Banana peel", "Plastic bottle", "Food waste", "Leaves"] },
+        { q: "What is 'going green'?", correct: "Protecting the environment", options: ["Wearing green clothes", "Protecting the environment", "Eating only vegetables", "Painting walls green"] },
+        { q: "Which of these reduces your carbon footprint the most?", correct: "Using renewable energy", options: ["Shorter showers", "Using renewable energy", "Recycling paper", "Using LED lights"] },
+        { q: "What is sustainable agriculture?", correct: "Farming that maintains soil and water health", options: ["Using pesticides heavily", "Farming that maintains soil and water health", "Monoculture farming", "Genetic modification only"] },
+        { q: "How can individuals combat deforestation?", correct: "Support sustainable products and plant trees", options: ["Nothing can be done", "Support sustainable products and plant trees", "Use more paper", "Ignore forest news"] }
+      ],
+      4: [
+        { q: "What is the greenhouse effect?", correct: "Gases trap heat in atmosphere causing warming", options: ["Plants creating oxygen", "Gases trap heat in atmosphere causing warming", "Refrigerator cooling", "Natural ozone layer"] },
+        { q: "Which is NOT a renewable energy source?", correct: "Natural gas", options: ["Wind energy", "Hydroelectric power", "Natural gas", "Geothermal energy"] },
+        { q: "What is the circular economy?", correct: "Products are recycled and reused to minimize waste", options: ["Buying in circles", "Products are recycled and reused to minimize waste", "Round-shaped products", "Economy of roundness"] },
+        { q: "What percentage of ocean plastic comes from single-use items?", correct: "Around 50%", options: ["Around 10%", "Around 50%", "Around 90%", "Less than 5%"] },
+        { q: "Which action reduces carbon emissions the most?", correct: "Switching to renewable energy", options: ["Recycling more", "Switching to renewable energy", "Using less water", "Eating less meat"] },
+        { q: "What is biomagnification?", correct: "Toxins increase in concentration up the food chain", options: ["Biological magnification lens", "Toxins increase in concentration up the food chain", "Large biological events", "Biologists magnifying cells"] },
+        { q: "What does the EPA primarily regulate?", correct: "Environmental pollution and protection", options: ["Economic policy", "Environmental pollution and protection", "Energy prices", "Agricultural exports"] }
+      ]
+    };
+
+    let currentLevel = 0;
+    let currentCarouselLevel = 1;
+    let levelProgress = {};
+    
+    const levelData = [
+      { badge: '🌱', title: 'Quiz 1: Beginner', desc: 'Basics of eco-awareness' },
+      { badge: '🌿', title: 'Quiz 2: Intermediate', desc: 'Deeper environmental knowledge' },
+      { badge: '🌳', title: 'Quiz 3: Advanced', desc: 'Complex eco-concepts' },
+      { badge: '🌍', title: 'Quiz 4: Expert', desc: 'Become an eco-champion' }
+    ];
+
+    // Carousel functions
+    function updateCarouselDisplay() {
+      const data = levelData[currentCarouselLevel - 1];
+      document.getElementById('carousel-badge').textContent = data.badge;
+      document.getElementById('carousel-title').textContent = data.title;
+      document.getElementById('carousel-desc').textContent = data.desc;
+      
+      // Update status
+      const statusEl = document.getElementById('carousel-status');
+      if (currentCarouselLevel === 1 || levelProgress[currentCarouselLevel - 1]) {
+        statusEl.className = 'level-status unlocked';
+        statusEl.textContent = levelProgress[currentCarouselLevel] ? '✅ Completed' : 'Ready to start';
+      } else {
+        statusEl.className = 'level-status locked';
+        statusEl.textContent = `Pass Quiz ${currentCarouselLevel - 1} to unlock`;
+      }
+      
+      // Update button states
+      document.getElementById('prev-btn').disabled = currentCarouselLevel === 1;
+      document.getElementById('next-btn').disabled = currentCarouselLevel === 4;
+    }
+
+    function carouselNext() {
+      if (currentCarouselLevel < 4) {
+        currentCarouselLevel++;
+        updateCarouselDisplay();
+      }
+    }
+
+    function carouselPrev() {
+      if (currentCarouselLevel > 1) {
+        currentCarouselLevel--;
+        updateCarouselDisplay();
+      }
+    }
+
+    function startLevelFromCarousel() {
+      startLevel(currentCarouselLevel);
+    }
+
+    // Initialize level progress from localStorage
+    function initProgress() {
+      const saved = localStorage.getItem('quizProgress');
+      if (saved) {
+        levelProgress = JSON.parse(saved);
+      } else {
+        levelProgress = { 1: false, 2: false, 3: false, 4: false };
+      }
+      updateCarouselDisplay();
+    }
+
+    // Update level display
+    function updateLevelDisplay() {
+      updateCarouselDisplay();
+    }
+
+    // Update level card display
+    function updateLevelDisplay() {
+      for (let i = 1; i <= 4; i++) {
+        const card = document.querySelectorAll('.level-card')[i - 1];
+        const status = document.getElementById(`level-${i}-status`);
+        
+        if (i === 1 || levelProgress[i - 1]) {
+          card.classList.remove('locked');
+          card.style.cursor = 'pointer';
+          if (levelProgress[i]) {
+            card.style.borderColor = '#10b981';
+            status.className = 'level-status completed';
+            status.textContent = '✅ Completed';
+          } else {
+            status.className = 'level-status unlocked';
+            status.textContent = 'Ready to start';
+          }
+        } else {
+          card.classList.add('locked');
+          status.className = 'level-status locked';
+          status.textContent = `Pass Level ${i-1} to unlock`;
+        }
+      }
+    }
+
+    // Start a quiz level
+    function startLevel(level) {
+      if (level > 1 && !levelProgress[level - 1]) {
+        alert(`❌ Complete Quiz ${level - 1} first!`);
+        return;
+      }
+
+      currentLevel = level;
+      document.getElementById('level-selector').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('current-level-title').textContent = `Quiz ${level}: ${['', 'Beginner', 'Intermediate', 'Advanced', 'Expert'][level]}`;
+      
+      loadQuiz(level);
+    }
+
+    // Load quiz for current level
+    function loadQuiz(level) {
+      const questions = quizLevels[level];
+      const form = document.getElementById('eco-quiz');
+      form.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const fieldset = document.createElement('fieldset');
+        fieldset.innerHTML = `<legend>${idx + 1}) ${q.q}</legend>`;
+        
+        q.options.forEach(opt => {
+          const label = document.createElement('label');
+          label.innerHTML = `<input type="radio" name="q${idx}" value="${opt}" required> ${opt}`;
+          fieldset.appendChild(label);
+        });
+        
+        form.appendChild(fieldset);
+      });
+
+      const button = document.createElement('div');
+      button.style.textAlign = 'center';
+      button.innerHTML = '<button type="submit" class="cta-btn" style="margin-top: 1rem;">Submit Level</button>';
+      form.appendChild(button);
+
+      form.addEventListener('submit', (e) => submitLevel(e, level));
+    }
+
+    // Submit level quiz
+    function submitLevel(event, level) {
+      event.preventDefault();
+      const questions = quizLevels[level];
+      const form = document.getElementById('eco-quiz');
+      let score = 0;
+
+      questions.forEach((q, idx) => {
+        const selected = form.querySelector(`input[name="q${idx}"]:checked`)?.value;
+        if (selected === q.correct) score++;
+      });
+
+      const percentage = Math.round((score / questions.length) * 100);
+      const passed = percentage >= 70;
+
+      // Show result
+      const resultDiv = document.getElementById('quiz-result');
+      resultDiv.style.display = 'block';
+
+      if (passed) {
+        levelProgress[level] = true;
+        localStorage.setItem('quizProgress', JSON.stringify(levelProgress));
+        updateLevelDisplay();
+        resultDiv.className = 'result-message result-pass';
+        resultDiv.innerHTML = `🎉 <strong>PASSED!</strong> ${score}/7 (${percentage}%)<br>Excellent work! ${level === 4 ? '🏆 ALL QUIZZES COMPLETE!' : 'Quiz ' + (level + 1) + ' unlocked!'}`;
+      } else {
+        resultDiv.className = 'result-message result-fail';
+        resultDiv.innerHTML = `❌ <strong>NOT PASSED</strong> ${score}/7 (${percentage}%)<br>Score 70% or higher to pass. Try again!`;
+      }
+
+      form.style.display = 'none';
+      document.querySelector('.back-btn').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Back to level selector
+    function backToLevels() {
+      currentLevel = 0;
+      document.getElementById('quiz-container').style.display = 'none';
+      document.getElementById('level-selector').style.display = 'flex';
+      document.getElementById('quiz-result').style.display = 'none';
+      const form = document.getElementById('eco-quiz');
+      form.style.display = 'block';
+      updateLevelDisplay();
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', initProgress);
+  </script>
+</body>
+</html>

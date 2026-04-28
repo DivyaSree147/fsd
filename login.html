@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to EcoAware and track your environmental action journey. Join our community of eco-warriors!">
+  <title>EcoAware - Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #d1fae5 0%, rgba(209, 250, 229, 0.5) 100%);
+      padding: 1.5rem;
+    }
+    .login-box {
+      background: white;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+    .login-box h1 {
+      text-align: center;
+      color: #10b981;
+      margin-bottom: 0.5rem;
+    }
+    .login-box p {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .btn-login, .btn-signup {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-login {
+      background: #10b981;
+      color: white;
+    }
+    .btn-login:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+    .btn-signup {
+      background: #f3f4f6;
+      color: #10b981;
+      border: 2px solid #10b981;
+    }
+    .btn-signup:hover {
+      background: #d1fae5;
+    }
+    .demo-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    .demo-link a {
+      color: #10b981;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .demo-link a:hover {
+      text-decoration: underline;
+    }
+    .error-message {
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .success-message {
+      color: #059669;
+      background: #d1fae5;
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">EcoAware</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topics.html">Topics</a></li>
+        <li><a href="actions.html">Actions</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h1>🌍 EcoAware</h1>
+      <p>Track your environmental action journey</p>
+      
+      <div id="login-form">
+        <div class="error-message" id="error-msg"></div>
+        <div class="success-message" id="success-msg"></div>
+        
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Choose a username" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-login" onclick="handleLogin()">Login</button>
+          <button class="btn-signup" onclick="handleSignup()">Sign Up</button>
+        </div>
+
+        <div class="demo-link">
+          <p style="margin: 0 0 0.5rem; color: #6b7280; font-size: 0.9rem;">🚀 Try Demo</p>
+          <a href="#" onclick="demoLogin(); return false;">Login as Demo User</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function handleLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+      const successMsg = document.getElementById('success-msg');
+
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      if (!username || !password) {
+        errorMsg.textContent = '❌ Please enter username and password';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      
+      if (!users[username]) {
+        errorMsg.textContent = '❌ User not found. Please sign up first.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (users[username].password !== password) {
+        errorMsg.textContent = '❌ Incorrect password';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // Login successful
+      localStorage.setItem('currentUser', username);
+      successMsg.textContent = '✅ Login successful! Redirecting...';
+      successMsg.style.display = 'block';
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1500);
+    }
+
+    function handleSignup() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+      const successMsg = document.getElementById('success-msg');
+
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      if (!username || !password) {
+        errorMsg.textContent = '❌ Please enter username and password';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (username.length < 3) {
+        errorMsg.textContent = '❌ Username must be at least 3 characters';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (password.length < 4) {
+        errorMsg.textContent = '❌ Password must be at least 4 characters';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      
+      if (users[username]) {
+        errorMsg.textContent = '❌ Username already exists. Try another name.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // Create new user
+      users[username] = {
+        password: password,
+        createdDate: new Date().toLocaleDateString(),
+        actionsCompleted: [],
+        challengesCompleted: [],
+        totalImpact: { waterSaved: 0, co2Saved: 0, waste: 0 }
+      };
+
+      localStorage.setItem('ecoawareUsers', JSON.stringify(users));
+      localStorage.setItem('currentUser', username);
+      
+      successMsg.textContent = '✅ Account created! Welcome to EcoAware! 🌍';
+      successMsg.style.display = 'block';
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1500);
+    }
+
+    function demoLogin() {
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      
+      if (!users['DemoUser']) {
+        users['DemoUser'] = {
+          password: 'demo123',
+          createdDate: new Date().toLocaleDateString(),
+          actionsCompleted: ['Save Water', 'Use Public Transport', 'Recycle', 'Plant Trees'],
+          challengesCompleted: ['Plastic Free Week', 'Energy Saver'],
+          totalImpact: { waterSaved: 150, co2Saved: 45, waste: 25 }
+        };
+        localStorage.setItem('ecoawareUsers', JSON.stringify(users));
+      }
+
+      localStorage.setItem('currentUser', 'DemoUser');
+      window.location.href = 'dashboard.html';
+    }
+
+    // Check if user already logged in
+    if (localStorage.getItem('currentUser')) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

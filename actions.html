@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Take green actions today! Learn practical steps to save water, plant trees, use clean transport, conserve energy, and support renewable energy.">
+  <title>EcoAware - What You Can Do</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .step-images img {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .step-images img:hover {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background-color: #fefeff;
+      margin: auto;
+      padding: 0;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: #10b981;
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .close-modal:hover {
+      transform: scale(1.2);
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">EcoAware</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topics.html">Topics</a></li>
+        <li><a href="actions.html" class="active">Actions</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Video Modal Popup -->
+  <div id="videoModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Watch Video</h2>
+        <button class="close-modal" onclick="closeVideoModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-container">
+          <iframe id="videoFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="section actions-section">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h1>What You Can Do</h1>
+        <p style="font-size: 1.1rem; color: #059669;">Click on any image to watch a video · Take these green actions to make a real difference in our world</p>
+      </div>
+      <ul class="action-list">
+        <li>
+          <div class="step-block">
+            <div class="step-images" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80" alt="Clean flowing water in nature" onclick="openVideoModal('https://www.youtube.com/embed/AUAEBjlROWQ', 'Save Water')">
+              <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80" alt="Water droplet on a green leaf" onclick="openVideoModal('https://www.youtube.com/embed/j0yjZdCPOSQ', 'Water Conservation Tips')">
+            </div>
+            <div class="step-body">
+              <p><strong>💧 Save Water</strong> - Turn off taps while brushing teeth and take shorter showers to conserve this vital resource.</p>
+              <p class="step-videos">Watch: <a href="https://youtu.be/AUAEBjlROWQ?si=xxb62Ra1fTzNEUJp" target="_blank" rel="noopener noreferrer">Where does water come from?</a> · <a href="https://youtu.be/j0yjZdCPOSQ?si=jsWXA7iQ4Ul9hAXQ" target="_blank" rel="noopener noreferrer">Water conservation tips</a> · <a href="https://youtu.be/ajk-pvm5vfQ?si=GNCEFG-PhAAJqwr3" target="_blank" rel="noopener noreferrer">Climate & resources</a></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-block">
+            <div class="step-images" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" alt="Hands planting a seedling in soil" onclick="openVideoModal('https://www.youtube.com/embed/HkVI2-5C2Rs', 'Why Trees Matter')">
+              <img src="https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=600&q=80" alt="Young trees being planted in a park" onclick="openVideoModal('https://www.youtube.com/embed/5xZIpD3QcYk', 'Photosynthesis')">
+            </div>
+            <div class="step-body">
+              <p><strong>🌱 Plant Trees</strong> - Join local tree-planting initiatives or grow plants at home to improve air quality.</p>
+              <p class="step-videos">Watch: <a href="https://www.youtube.com/watch?v=HkVI2-5C2Rs" target="_blank" rel="noopener noreferrer">Why trees matter</a> · <a href="https://www.youtube.com/watch?v=5xZIpD3QcYk" target="_blank" rel="noopener noreferrer">Photosynthesis</a> · <a href="https://www.youtube.com/watch?v=EtW2rrNxsC0" target="_blank" rel="noopener noreferrer">Climate & forests</a></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-block">
+            <div class="step-images" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80" alt="Public bus in a city" onclick="openVideoModal('https://www.youtube.com/embed/jvHpQmyLTO0', 'Climate Science Intro')">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Cyclist on a tree-lined street" onclick="openVideoModal('https://www.youtube.com/embed/ffjIyms1BX4', 'NASA: Evidence of Change')">
+            </div>
+            <div class="step-body">
+              <p><strong>🚌 Use Public Transport</strong> - Walk, cycle, or use public transportation to reduce your carbon footprint.</p>
+              <p class="step-videos">Watch: <a href="https://www.youtube.com/watch?v=jvHpQmyLTO0" target="_blank" rel="noopener noreferrer">Climate science intro</a> · <a href="https://www.youtube.com/watch?v=ffjIyms1BX4" target="_blank" rel="noopener noreferrer">NASA: evidence of change</a> · <a href="https://www.youtube.com/watch?v=9Gv9hBkDkXM" target="_blank" rel="noopener noreferrer">Energy & transport</a></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-block">
+            <div class="step-images" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=600&q=80" alt="LED light bulb" onclick="openVideoModal('https://www.youtube.com/embed/9Gv9hBkDkXM', 'Renewable Energy')">
+              <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=600&q=80" alt="Energy-efficient home lighting" onclick="openVideoModal('https://www.youtube.com/embed/Ju72iyJDtM0', 'Save Electricity at Home')">
+            </div>
+            <div class="step-body">
+              <p><strong>💡 Save Energy</strong> - Switch to LED bulbs and turn off devices when not in use.</p>
+              <p class="step-videos">Watch: <a href="https://www.youtube.com/watch?v=9Gv9hBkDkXM" target="_blank" rel="noopener noreferrer">Renewable energy</a> · <a href="https://www.youtube.com/watch?v=Ju72iyJDtM0" target="_blank" rel="noopener noreferrer">Save electricity at home</a> · <a href="https://www.youtube.com/watch?v=ffjIyms1BX4" target="_blank" rel="noopener noreferrer">Earth's energy balance</a></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-block">
+            <div class="step-images" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80" alt="Fresh vegetables at a farmers market" onclick="openVideoModal('https://www.youtube.com/embed/EtW2rrNxsC0', 'Human Impact on Climate')">
+              <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80" alt="Local farm field with crops" onclick="openVideoModal('https://www.youtube.com/embed/HkVI2-5C2Rs', 'Ecosystems & Food')">
+            </div>
+            <div class="step-body">
+              <p><strong>🍃 Eat Local & Seasonal</strong> - Support local farmers and reduce food transportation emissions.</p>
+              <p class="step-videos">Watch: <a href="https://www.youtube.com/watch?v=EtW2rrNxsC0" target="_blank" rel="noopener noreferrer">Human impact on climate</a> · <a href="https://www.youtube.com/watch?v=jvHpQmyLTO0" target="_blank" rel="noopener noreferrer">Climate 101</a> · <a href="https://www.youtube.com/watch?v=HkVI2-5C2Rs" target="_blank" rel="noopener noreferrer">Ecosystems & food</a></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-block">
+            <div class="step-images" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80" alt="Solar panels on a roof" onclick="openVideoModal('https://www.youtube.com/embed/9Gv9hBkDkXM', 'How Renewables Work')">
+              <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=600&q=80" alt="Wind turbines at sunset" onclick="openVideoModal('https://www.youtube.com/embed/5xZIpD3QcYk', 'Energy From the Sun')">
+            </div>
+            <div class="step-body">
+              <p><strong>🔋 Use Renewable Energy</strong> - Consider solar panels or green energy suppliers for your home.</p>
+              <p class="step-videos">Watch: <a href="https://www.youtube.com/watch?v=9Gv9hBkDkXM" target="_blank" rel="noopener noreferrer">How renewables work</a> · <a href="https://www.youtube.com/watch?v=5xZIpD3QcYk" target="_blank" rel="noopener noreferrer">Energy from the sun</a> · <a href="https://www.youtube.com/watch?v=ffjIyms1BX4" target="_blank" rel="noopener noreferrer">NASA climate science</a></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-block">
+            <div class="step-images" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Friends talking outdoors" onclick="openVideoModal('https://www.youtube.com/embed/EtW2rrNxsC0', 'Share the Science')">
+              <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=600&q=80" alt="Community volunteering together" onclick="openVideoModal('https://www.youtube.com/embed/jvHpQmyLTO0', 'Climate Basics for Everyone')">
+            </div>
+            <div class="step-body">
+              <p><strong>🤝 Spread Awareness</strong> - Share knowledge about environmental protection with friends and family.</p>
+              <p class="step-videos">Watch: <a href="https://www.youtube.com/watch?v=EtW2rrNxsC0" target="_blank" rel="noopener noreferrer">Share the science</a> · <a href="https://www.youtube.com/watch?v=jvHpQmyLTO0" target="_blank" rel="noopener noreferrer">Climate basics for everyone</a> · <a href="https://www.youtube.com/watch?v=G4H1N6wMX9o" target="_blank" rel="noopener noreferrer">Water & our future</a></p>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div style="text-align: center; margin-top: 2rem;">
+        <a class="cta-btn" href="quiz.html">Test Your Eco Knowledge</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 EcoAware. Every small step matters.</p>
+  </footer>
+
+  <script>
+    function openVideoModal(videoUrl, title) {
+      document.getElementById('videoModal').style.display = 'block';
+      document.getElementById('videoFrame').src = videoUrl;
+      document.getElementById('modalTitle').textContent = title;
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoModal').style.display = 'none';
+      document.getElementById('videoFrame').src = '';
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+      const modal = document.getElementById('videoModal');
+      if (event.target == modal) {
+        closeVideoModal();
+      }
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeVideoModal();
+      }
+    });
+  </script>
+</body>
+</html>

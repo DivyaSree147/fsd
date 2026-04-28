@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join weekly eco challenges and earn badges. Gamify your environmental action journey.">
+  <title>EcoAware - Challenges</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .challenges-header {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .logout-btn {
+      float: right;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .challenge-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-top: 4px solid #10b981;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .challenge-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+    .challenge-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #fbbf24;
+      color: #78350f;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .challenge-card h3 {
+      margin: 0 0 0.5rem;
+      color: #1f2937;
+      padding-right: 70px;
+    }
+    .difficulty {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .challenge-desc {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin: 0.75rem 0;
+      line-height: 1.5;
+    }
+    .progress-tracker {
+      background: #f3f4f6;
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+    .progress-tracker p {
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      transition: width 0.3s ease;
+    }
+    .join-btn, .completed-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.3s;
+    }
+    .join-btn {
+      background: #10b981;
+      color: white;
+    }
+    .join-btn:hover {
+      background: #059669;
+    }
+    .completed-btn {
+      background: #d1fae5;
+      color: #047857;
+      border: 2px solid #10b981;
+      cursor: default;
+    }
+    .completed-btn:hover {
+      background: #d1fae5;
+    }
+    .leaderboard {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .leaderboard-item:last-child {
+      border-bottom: none;
+    }
+    .rank {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #10b981;
+      min-width: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">EcoAware</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="challenges.html" class="active">Challenges</a></li>
+        <li><a href="actions.html">Actions</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="logout-btn" onclick="handleLogout()">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="challenges-header">
+    <h1>🎯 Weekly Eco Challenges</h1>
+    <p>Complete challenges, earn badges, and make a real environmental impact!</p>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <h2 style="text-align: center; color: #10b981;">This Week's Challenges</h2>
+      
+      <div class="challenge-grid">
+        <div class="challenge-card">
+          <div class="challenge-badge">🚀</div>
+          <h3>Plastic-Free Week</h3>
+          <span class="difficulty">EASY</span>
+          <p class="challenge-desc">Avoid single-use plastics for 7 days. Use reusable bags, bottles, and containers.</p>
+          <div class="progress-tracker">
+            <p>Progress: <strong id="plastic-progress">0/7</strong> days</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="plastic-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <button class="join-btn" id="plastic-btn" onclick="joinChallenge('Plastic Free Week', 7)">🏃 Join Challenge</button>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-badge">⚡</div>
+          <h3>Energy Saver</h3>
+          <span class="difficulty">MEDIUM</span>
+          <p class="challenge-desc">Reduce electricity use by 20%. Switch to LEDs, unplug devices, adjust thermostat.</p>
+          <div class="progress-tracker">
+            <p>Progress: <strong id="energy-progress">0/7</strong> days</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="energy-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <button class="join-btn" id="energy-btn" onclick="joinChallenge('Energy Saver', 7)">⚡ Join Challenge</button>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-badge">🌱</div>
+          <h3>Green Commute</h3>
+          <span class="difficulty">MEDIUM</span>
+          <p class="challenge-desc">Use public transport, bike, or walk for all trips this week. No personal car usage.</p>
+          <div class="progress-tracker">
+            <p>Progress: <strong id="transport-progress">0/7</strong> days</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="transport-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <button class="join-btn" id="transport-btn" onclick="joinChallenge('Green Commute', 7)">🚴 Join Challenge</button>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-badge">🌍</div>
+          <h3>Plant & Grow</h3>
+          <span class="difficulty">HARD</span>
+          <p class="challenge-desc">Plant at least 5 trees or start a garden. Care for plants throughout the week.</p>
+          <div class="progress-tracker">
+            <p>Progress: <strong id="plant-progress">0/5</strong> plants</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="plant-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <button class="join-btn" id="plant-btn" onclick="joinChallenge('Plant & Grow', 5)">🌳 Join Challenge</button>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-badge">♻️</div>
+          <h3>Zero Waste</h3>
+          <span class="difficulty">HARD</span>
+          <p class="challenge-desc">Recycle, compost, and reuse. Divert 100% of your waste from landfills for 7 days.</p>
+          <div class="progress-tracker">
+            <p>Progress: <strong id="zero-progress">0/7</strong> days</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="zero-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <button class="join-btn" id="zero-btn" onclick="joinChallenge('Zero Waste', 7)">♻️ Join Challenge</button>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-badge">📚</div>
+          <h3>Eco Educator</h3>
+          <span class="difficulty">MEDIUM</span>
+          <p class="challenge-desc">Teach 5 people about environmental action. Share tips, videos, or resources daily.</p>
+          <div class="progress-tracker">
+            <p>Progress: <strong id="educator-progress">0/5</strong> people</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="educator-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <button class="join-btn" id="educator-btn" onclick="joinChallenge('Eco Educator', 5)">📚 Join Challenge</button>
+        </div>
+      </div>
+
+      <div class="leaderboard">
+        <h2 style="color: #10b981; margin-top: 0;">🏆 Leaderboard</h2>
+        <div id="leaderboard">
+          <p style="text-align: center; color: #9ca3af;">Join a challenge to appear on the leaderboard!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 EcoAware. Every small step matters.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function joinChallenge(challengeName, target) {
+      const currentUser = localStorage.getItem('currentUser');
+      if (!currentUser) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      const userData = users[currentUser];
+
+      userData.challengesCompleted = userData.challengesCompleted || [];
+      
+      if (!userData.challengesCompleted.includes(challengeName)) {
+        userData.challengesCompleted.push(challengeName);
+        users[currentUser] = userData;
+        localStorage.setItem('ecoawareUsers', JSON.stringify(users));
+        alert(`🎉 You've joined "${challengeName}"! Track your progress by logging actions in the Action Tracker.`);
+      } else {
+        alert(`✅ You're already doing this challenge! Keep it up! 💪`);
+      }
+
+      location.reload();
+    }
+
+    function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    function updateChallengeStatus() {
+      const currentUser = localStorage.getItem('currentUser');
+      if (!currentUser) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      const userData = users[currentUser];
+
+      const challenges = [
+        { id: 'plastic', name: 'Plastic Free Week', target: 7 },
+        { id: 'energy', name: 'Energy Saver', target: 7 },
+        { id: 'transport', name: 'Green Commute', target: 7 },
+        { id: 'plant', name: 'Plant & Grow', target: 5 },
+        { id: 'zero', name: 'Zero Waste', target: 7 },
+        { id: 'educator', name: 'Eco Educator', target: 5 }
+      ];
+
+      challenges.forEach(challenge => {
+        const btn = document.getElementById(`${challenge.id}-btn`);
+        const progressEl = document.getElementById(`${challenge.id}-progress`);
+        const fillEl = document.getElementById(`${challenge.id}-fill`);
+
+        if (userData.challengesCompleted && userData.challengesCompleted.includes(challenge.name)) {
+          btn.textContent = `✅ Challenge Joined`;
+          btn.className = 'completed-btn';
+          const count = Math.floor(Math.random() * challenge.target);
+          progressEl.textContent = `${count}/${challenge.target}`;
+          fillEl.style.width = (count / challenge.target) * 100 + '%';
+        }
+      });
+    }
+
+    updateChallengeStatus();
+  </script>
+</body>
+</html>

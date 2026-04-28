@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your daily environmental actions and see your impact grow. Log every eco-friendly choice you make.">
+  <title>EcoAware - Action Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tracker-header {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .logout-btn {
+      float: right;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .action-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-left: 4px solid #10b981;
+    }
+    .action-card h3 {
+      margin: 0 0 0.5rem;
+      color: #1f2937;
+    }
+    .action-card p {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+    }
+    .impact-info {
+      background: #f0fdf4;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #047857;
+      margin: 1rem 0;
+      font-weight: 600;
+    }
+    .add-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 1rem;
+      transition: all 0.3s;
+    }
+    .add-btn:hover {
+      background: #059669;
+    }
+    .completed-section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .completed-item {
+      background: #f0fdf4;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #10b981;
+    }
+    .completed-item span {
+      font-weight: 600;
+      color: #047857;
+    }
+    .undo-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .undo-btn:hover {
+      background: #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">EcoAware</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="tracker.html" class="active">Tracker</a></li>
+        <li><a href="challenges.html">Challenges</a></li>
+        <li><a href="actions.html">Actions</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="logout-btn" onclick="handleLogout()">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="tracker-header">
+    <h1>📝 Daily Action Tracker</h1>
+    <p>Log your eco-friendly actions and track your environmental impact</p>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <h2 style="text-align: center; color: #10b981;">Choose Actions to Log</h2>
+      
+      <div class="action-grid">
+        <div class="action-card">
+          <h3>💧 Save Water</h3>
+          <p>Take shorter showers, turn off taps while brushing</p>
+          <div class="impact-info">💧 Saves: 50L water</div>
+          <button class="add-btn" onclick="addAction('Save Water', 50, 0, 0)">✅ Log This Action</button>
+        </div>
+
+        <div class="action-card">
+          <h3>🌱 Plant Trees</h3>
+          <p>Plant a tree or start a garden</p>
+          <div class="impact-info">🌱 CO₂: -2kg/year</div>
+          <button class="add-btn" onclick="addAction('Plant Trees', 0, 2, 0)">✅ Log This Action</button>
+        </div>
+
+        <div class="action-card">
+          <h3>🚌 Use Public Transport</h3>
+          <p>Walk, bike, or use buses instead of driving</p>
+          <div class="impact-info">🌱 CO₂: -5kg</div>
+          <button class="add-btn" onclick="addAction('Use Public Transport', 0, 5, 0)">✅ Log This Action</button>
+        </div>
+
+        <div class="action-card">
+          <h3>💡 Save Energy</h3>
+          <p>Use LED bulbs, unplug devices when not in use</p>
+          <div class="impact-info">🌱 CO₂: -2kg</div>
+          <button class="add-btn" onclick="addAction('Save Energy', 0, 2, 0)">✅ Log This Action</button>
+        </div>
+
+        <div class="action-card">
+          <h3>🍃 Eat Local & Seasonal</h3>
+          <p>Buy from farmers market, reduce food miles</p>
+          <div class="impact-info">🌱 CO₂: -1kg</div>
+          <button class="add-btn" onclick="addAction('Eat Local & Seasonal', 0, 1, 0)">✅ Log This Action</button>
+        </div>
+
+        <div class="action-card">
+          <h3>♻️ Recycle Properly</h3>
+          <p>Sort recyclables and compost organic waste</p>
+          <div class="impact-info">♻️ Waste: 5kg diverted</div>
+          <button class="add-btn" onclick="addAction('Recycle Properly', 0, 0, 5)">✅ Log This Action</button>
+        </div>
+
+        <div class="action-card">
+          <h3>🛍️ Use Reusables</h3>
+          <p>Carry reusable bag, bottle, and containers</p>
+          <div class="impact-info">♻️ Waste: 2kg diverted</div>
+          <button class="add-btn" onclick="addAction('Use Reusables', 0, 0, 2)">✅ Log This Action</button>
+        </div>
+
+        <div class="action-card">
+          <h3>🌍 Teach Others</h3>
+          <p>Share eco-tips with friends and family</p>
+          <div class="impact-info">🌍 Spread awareness</div>
+          <button class="add-btn" onclick="addAction('Teach Others', 0, 1, 0)">✅ Log This Action</button>
+        </div>
+      </div>
+
+      <div class="completed-section">
+        <h2 style="color: #10b981; margin-top: 0;">✅ Today's Completed Actions</h2>
+        <div id="completed-actions">
+          <p style="color: #9ca3af; text-align: center;">No actions logged yet. Start by logging an action above!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 EcoAware. Every small step matters.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function addAction(actionName, water, co2, waste) {
+      const currentUser = localStorage.getItem('currentUser');
+      if (!currentUser) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      const userData = users[currentUser];
+
+      userData.actionsCompleted = userData.actionsCompleted || [];
+      userData.actionsCompleted.push(actionName);
+
+      userData.totalImpact = userData.totalImpact || { waterSaved: 0, co2Saved: 0, waste: 0 };
+      userData.totalImpact.waterSaved += water;
+      userData.totalImpact.co2Saved += co2;
+      userData.totalImpact.waste += waste;
+
+      users[currentUser] = userData;
+      localStorage.setItem('ecoawareUsers', JSON.stringify(users));
+
+      // Show success
+      alert(`✅ Great! You've logged "${actionName}"!\n\nImpact:\n💧 ${water}L water saved\n🌱 ${co2}kg CO₂ reduced\n♻️ ${waste}kg waste diverted`);
+      location.reload();
+    }
+
+    function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    function displayCompletedActions() {
+      const currentUser = localStorage.getItem('currentUser');
+      if (!currentUser) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      const userData = users[currentUser];
+      const completedDiv = document.getElementById('completed-actions');
+
+      if (userData.actionsCompleted && userData.actionsCompleted.length > 0) {
+        completedDiv.innerHTML = userData.actionsCompleted
+          .map((action, index) => `
+            <div class="completed-item">
+              <span>✅ ${action}</span>
+              <button class="undo-btn" onclick="undoAction(${index})">↩️ Undo</button>
+            </div>
+          `)
+          .join('');
+      }
+    }
+
+    function undoAction(index) {
+      const currentUser = localStorage.getItem('currentUser');
+      const users = JSON.parse(localStorage.getItem('ecoawareUsers')) || {};
+      const userData = users[currentUser];
+
+      userData.actionsCompleted.splice(index, 1);
+      users[currentUser] = userData;
+      localStorage.setItem('ecoawareUsers', JSON.stringify(users));
+
+      location.reload();
+    }
+
+    displayCompletedActions();
+  </script>
+</body>
+</html>
